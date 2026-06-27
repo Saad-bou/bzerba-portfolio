@@ -1,0 +1,253 @@
+@import "tailwindcss";
+
+:root {
+  /* ===== BZERBA Design Tokens ===== */
+  --bz-green: #1fcb6b;       /* couleur de marque - accent unique, a utiliser avec retenue */
+  --bz-green-dim: #16a657;
+  --bz-green-glow: rgba(31, 203, 107, 0.25);
+  --bz-green-subtle: rgba(31, 203, 107, 0.08);
+  --bz-black: #0a0c0b;       /* noir profond — plus premium que le noir chaud precedent */
+  --bz-black-warm: #0d0f0e;
+  --bz-paper: #f7f8f5;       /* blanc casse, fond clair */
+  --bz-paper-warm: #f0f1ed;
+  --bz-amber: #e8a33d;       /* points a ameliorer - jamais de rouge agressif */
+  --bz-amber-glow: rgba(232, 163, 61, 0.2);
+  --bz-gray: #6b7670;        /* texte secondaire */
+  --bz-gray-light: #9ca39e;
+  --bz-line: rgba(13, 15, 14, 0.08);
+
+  /* Surfaces */
+  --bz-glass: rgba(255, 255, 255, 0.6);
+  --bz-glass-dark: rgba(10, 12, 11, 0.7);
+  --bz-glass-border: rgba(255, 255, 255, 0.12);
+  --bz-card-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.06);
+  --bz-card-shadow-hover: 0 4px 12px rgba(0,0,0,0.06), 0 16px 40px rgba(0,0,0,0.1);
+  --bz-card-shadow-glow: 0 0 0 1px rgba(31, 203, 107, 0.1), 0 8px 24px rgba(31, 203, 107, 0.08);
+
+  /* Typography */
+  --font-display: "Space Grotesk", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", -apple-system, "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", "Cascadia Code", "Consolas", monospace;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 200ms;
+  --duration-normal: 400ms;
+  --duration-slow: 700ms;
+
+  /* Spacing scale */
+  --section-gap: clamp(5rem, 10vw, 8rem);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bz-paper);
+  color: var(--bz-black);
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display), sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.font-mono-tag {
+  font-family: var(--font-mono), monospace;
+}
+
+/* ===== Glassmorphism Utility Classes ===== */
+.glass {
+  background: var(--bz-glass);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--bz-glass-border);
+}
+
+.glass-dark {
+  background: var(--bz-glass-dark);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Premium card surface */
+.card-surface {
+  background: white;
+  border: 1px solid var(--bz-line);
+  border-radius: 1rem;
+  box-shadow: var(--bz-card-shadow);
+  transition: box-shadow var(--duration-normal) var(--ease-out-expo),
+              transform var(--duration-normal) var(--ease-out-expo);
+}
+
+.card-surface:hover {
+  box-shadow: var(--bz-card-shadow-hover);
+  transform: translateY(-2px);
+}
+
+/* Glow effects */
+.glow-green {
+  box-shadow: var(--bz-card-shadow-glow);
+}
+
+.glow-green-text {
+  text-shadow: 0 0 40px var(--bz-green-glow), 0 0 80px rgba(31, 203, 107, 0.1);
+}
+
+/* Section label (monospace part tags) */
+.section-label {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bz-green-dim);
+}
+
+/* Noise texture overlay for depth */
+.noise-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.025;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 128px 128px;
+  z-index: 1;
+}
+
+/* Gradient text utility */
+.gradient-text {
+  background: linear-gradient(135deg, var(--bz-green), #4ade80, var(--bz-green));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Badge / pill */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.05em;
+  background: var(--bz-green-subtle);
+  color: var(--bz-green-dim);
+  border: 1px solid rgba(31, 203, 107, 0.12);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus states */
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--bz-green);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Selection */
+::selection {
+  background: var(--bz-green);
+  color: var(--bz-black);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bz-green);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Phone frame utility */
+.phone-frame {
+  border-radius: 2.5rem;
+  border: 5px solid var(--bz-black);
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25),
+              0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  position: relative;
+  background: var(--bz-black);
+}
+
+.phone-notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40%;
+  height: 24px;
+  background: var(--bz-black);
+  border-radius: 0 0 1rem 1rem;
+  z-index: 10;
+}
+
+/* Animated gradient border */
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.animated-gradient-border {
+  position: relative;
+  z-index: 0;
+}
+
+.animated-gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: linear-gradient(270deg, var(--bz-green), #4ade80, var(--bz-green-dim), var(--bz-green));
+  background-size: 300% 300%;
+  animation: gradient-shift 4s ease infinite;
+  z-index: -1;
+  opacity: 0.8;
+}
+
+/* Pulse ring for CTA */
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.5; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+.pulse-ring::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 2px solid var(--bz-green);
+  animation: pulse-ring 2s var(--ease-out-expo) infinite;
+}
+
+/* Dot grid background */
+.dot-grid {
+  background-image: radial-gradient(circle, rgba(31, 203, 107, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
