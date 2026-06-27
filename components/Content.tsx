@@ -48,9 +48,9 @@ function PhoneFrame({
   aspect?: "square" | "portrait" | "story";
 }) {
   const aspectClass = {
-    square: "w-[300px]",
-    portrait: "w-[280px]",
-    story: "w-[240px]",
+    square: "w-[min(100%,300px)] sm:w-[300px]",
+    portrait: "w-[min(100%,280px)] sm:w-[280px]",
+    story: "w-[min(100%,240px)] sm:w-[240px]",
   };
 
   return (
@@ -216,14 +216,14 @@ function StoriesMockup() {
     <div className="grid md:grid-cols-2 gap-10 items-center">
       {/* Stories fan display */}
       <Reveal direction="left">
-        <div className="flex justify-center items-end gap-3 md:gap-4">
+        <div className="flex flex-col md:flex-row justify-center items-center md:items-end gap-4 md:gap-4">
           {STORIES_DATA.map((story, i) => {
             const isActive = i === active;
             const offset = (i - 1) * 4;
             return (
               <motion.div
                 key={i}
-                className="cursor-pointer relative lg:hover:z-[100]"
+                className="cursor-pointer relative lg:hover:z-[100] w-full max-w-[240px] md:w-auto md:max-w-none"
                 animate={{
                   scale: isActive ? 1 : 0.9,
                   y: isActive ? 0 : 12,
@@ -233,7 +233,7 @@ function StoriesMockup() {
                 transition={{ type: "spring", stiffness: 200, damping: 20 }}
                 onClick={() => setActive(i)}
               >
-                <div className="phone-frame w-[160px] md:w-[180px] group lg:hover:!overflow-visible transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)]">
+                <div className="phone-frame w-full max-w-[240px] md:max-w-none md:w-[180px] group lg:hover:!overflow-visible transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)]">
                   {/* Progress bars — only on active */}
                   {isActive && (
                     <div className="absolute top-3 left-3 right-3 flex gap-1 z-20">
@@ -354,7 +354,7 @@ function ReelScript() {
           className="flex justify-center mx-auto"
           style={{ perspective: "1200px" }}
         >
-          <div className="phone-frame w-[260px]">
+          <div className="phone-frame w-[min(100%,260px)] sm:w-[260px]">
             <div className="aspect-[9/16] relative bg-gradient-to-br from-[var(--bz-green-dim)] via-[var(--bz-black)] to-[var(--bz-green)]">
               {/* TikTok UI chrome */}
               <div className="absolute top-4 left-4 right-4 z-10 flex items-center justify-between">
@@ -513,12 +513,12 @@ export default function Content() {
       </Reveal>
 
       {/* Premium pill tabs */}
-      <div className="flex gap-1 mb-12 p-1 bg-black/[0.03] rounded-2xl w-fit">
+      <div className="flex flex-wrap gap-1 mb-12 p-1 bg-black/[0.03] rounded-2xl w-full md:w-fit max-w-full">
         {TABS.map((t) => (
           <button
             key={t.id}
             onClick={() => setTab(t.id)}
-            className={`relative px-5 py-2.5 rounded-xl font-mono-tag text-[11px] tracking-wide whitespace-nowrap transition-all duration-300 ${tab === t.id
+            className={`relative px-4 sm:px-5 py-2.5 rounded-xl font-mono-tag text-[11px] tracking-wide whitespace-nowrap transition-all duration-300 flex-1 md:flex-none ${tab === t.id
               ? "text-[var(--bz-black)]"
               : "text-[var(--bz-gray)] hover:text-[var(--bz-black)]"
               }`}
