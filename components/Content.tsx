@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Reveal } from "./Reveal";
 
 type Tab = "post" | "stories" | "reel";
@@ -346,6 +346,20 @@ const REEL_BEATS = [
 ];
 
 function ReelScript() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  const togglePlay = () => {
+    if (videoRef.current) {
+      if (isPlaying) {
+        videoRef.current.pause();
+      } else {
+        videoRef.current.play();
+      }
+      setIsPlaying(!isPlaying);
+    }
+  };
+
   return (
     <div className="grid md:grid-cols-2 gap-10 items-start">
       {/* Floating phone with play overlay */}
@@ -355,9 +369,20 @@ function ReelScript() {
           style={{ perspective: "1200px" }}
         >
           <div className="phone-frame w-[min(100%,260px)] sm:w-[260px]">
-            <div className="aspect-[9/16] relative bg-gradient-to-br from-[var(--bz-green-dim)] via-[var(--bz-black)] to-[var(--bz-green)]">
+            <div 
+              className="aspect-[9/16] relative bg-gradient-to-br from-[var(--bz-green-dim)] via-[var(--bz-black)] to-[var(--bz-green)] overflow-hidden cursor-pointer"
+              onClick={togglePlay}
+            >
+              <video
+                ref={videoRef}
+                className="w-full h-full object-cover"
+                src="/vidio/coming%20soon.mp4"
+                preload="metadata"
+                loop
+                playsInline
+              />
               {/* TikTok UI chrome */}
-              <div className="absolute top-4 left-4 right-4 z-10 flex items-center justify-between">
+              <div className="absolute top-4 left-4 right-4 z-10 flex items-center justify-between pointer-events-none">
                 <span className="font-mono-tag text-[9px] text-white/50">
                   REEL PREVIEW
                 </span>
@@ -365,40 +390,42 @@ function ReelScript() {
               </div>
 
               {/* Center content */}
-              <div className="absolute inset-0 flex flex-col items-center justify-center z-10">
-                {/* Glassmorphism play button */}
-                <motion.div
-                  className="w-20 h-20 rounded-full flex items-center justify-center cursor-pointer"
-                  style={{
-                    background: "rgba(255, 255, 255, 0.15)",
-                    backdropFilter: "blur(20px)",
-                    border: "1px solid rgba(255, 255, 255, 0.2)",
-                    boxShadow:
-                      "0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255,255,255,0.1)",
-                  }}
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.95 }}
-                  animate={{
-                    boxShadow: [
-                      "0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255,255,255,0.1)",
-                      "0 8px 32px rgba(31, 203, 107, 0.3), inset 0 1px 0 rgba(255,255,255,0.1)",
-                      "0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255,255,255,0.1)",
-                    ],
-                  }}
-                  transition={{ repeat: Infinity, duration: 2 }}
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    className="w-8 h-8 text-white ml-1"
-                    fill="currentColor"
+              {!isPlaying && (
+                <div className="absolute inset-0 flex flex-col items-center justify-center z-10 pointer-events-none">
+                  {/* Glassmorphism play button */}
+                  <motion.div
+                    className="w-20 h-20 rounded-full flex items-center justify-center"
+                    style={{
+                      background: "rgba(255, 255, 255, 0.15)",
+                      backdropFilter: "blur(20px)",
+                      border: "1px solid rgba(255, 255, 255, 0.2)",
+                      boxShadow:
+                        "0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255,255,255,0.1)",
+                    }}
+                    whileHover={{ scale: 1.1 }}
+                    whileTap={{ scale: 0.95 }}
+                    animate={{
+                      boxShadow: [
+                        "0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255,255,255,0.1)",
+                        "0 8px 32px rgba(31, 203, 107, 0.3), inset 0 1px 0 rgba(255,255,255,0.1)",
+                        "0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255,255,255,0.1)",
+                      ],
+                    }}
+                    transition={{ repeat: Infinity, duration: 2 }}
                   >
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                </motion.div>
-                <span className="font-mono-tag text-[10px] text-white/50 mt-4">
-                  TOUCHER POUR LIRE
-                </span>
-              </div>
+                    <svg
+                      viewBox="0 0 24 24"
+                      className="w-8 h-8 text-white ml-1"
+                      fill="currentColor"
+                    >
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </motion.div>
+                  <span className="font-mono-tag text-[10px] text-white/50 mt-4">
+                    TOUCHER POUR LIRE
+                  </span>
+                </div>
+              )}
 
               {/* Bottom TikTok info */}
               <div className="absolute bottom-4 left-4 right-4 z-10">
